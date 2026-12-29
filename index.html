@@ -1,15 +1,86 @@
+<!
+
 <!DOCTYPE html>
 <html lang="my">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pepe App</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Earn</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101426;color:white;font-family:Arial,sans-serif;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{color:#a78bfa}
+.card{background:#202944;border-radius:18px;padding:20px;margin:18px 0}
+.balance{font-size:34px;color:#facc15;font-weight:bold}
+button{background:#7c3aed;color:white;border:0;padding:13px 18px;border-radius:12px;font-size:16px;margin:5px;cursor:pointer}
+input{padding:13px;border-radius:10px;border:0;width:100%;margin:8px 0}
+.video{background:#303c59;border-radius:15px;padding:20px;margin:12px 0}
+.small{color:#b8c2d9;font-size:13px}
+</style>
 </head>
 <body>
-<h1>Welcome to Pepe App</h1>
-<p>ဗီဒီယိုကြည့်ပြီး Points စုကြမယ်</p>
-<h2>My Points: 0</h2>
-<button>Watch Video</button>
-<button>My Profile</button>
+<header>
+<h1>🎬 Video Earn</h1>
+<span>👤 User</span>
+</header>
+
+<div class="card">
+<p>💰 My Balance</p>
+<div class="balance"><span id="coins">0</span> Coins</div>
+<p class="small">ဗီဒီယိုကြည့်ပြီး Coin စုဆောင်းပါ</p>
+</div>
+
+<h2>🎥 Watch Videos</h2>
+<div class="video">
+<h3>Video 1</h3>
+<p>Video ကြည့်ပြီး Coin ရယူပါ</p>
+<button onclick="watch(1)">Watch Video (+10)</button>
+</div>
+
+<div class="video">
+<h3>Video 2</h3>
+<p>နောက်ထပ် Video ကြည့်ပါ</p>
+<button onclick="watch(2)">Watch Video (+10)</button>
+</div>
+
+<div class="card">
+<h2>💵 KBZPay Withdrawal</h2>
+<p>သင့် Coin လက်ကျန်: <b id="wallet">0</b></p>
+<input id="phone" placeholder="KBZPay ဖုန်းနံပါတ်">
+<input id="amount" type="number" placeholder="ထုတ်ယူမည့် Coin">
+<button onclick="withdraw()">ငွေထုတ်ရန် တောင်းဆိုမည်</button>
+<p id="message" class="small"></p>
+</div>
+
+<p class="small">မှတ်ချက် - လက်ရှိသည် Demo ဖြစ်သည်။ Coin များသည် စမ်းသပ်ရန်သာဖြစ်ပြီး အမှန်တကယ်ငွေထုတ်မရသေးပါ။</p>
+
+<script>
+let coins=0;
+function update(){
+document.getElementById('coins').textContent=coins;
+document.getElementById('wallet').textContent=coins;
+}
+function watch(id){
+coins+=10;
+update();
+alert("10 Coins ရရှိပါပြီ!");
+}
+function withdraw(){
+let phone=document.getElementById('phone').value.trim();
+let amount=Number(document.getElementById('amount').value);
+let msg=document.getElementById('message');
+if(!phone || !amount || amount<=0){
+msg.textContent="ဖုန်းနံပါတ်နှင့် Coin ပမာဏ ဖြည့်ပါ။";
+return;
+}
+if(amount>coins){
+msg.textContent="Coin မလုံလောက်ပါ။";
+return;
+}
+msg.textContent="Demo ဖြစ်သောကြောင့် ငွေထုတ်လို့ မရသေးပါ။";
+}
+update();
+</script>
 </body>
 </html>
