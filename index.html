@@ -55,7 +55,7 @@ function update(){localStorage.setItem("coins", coins);
 document.getElementById('coins').textContent=coins;
 document.getElementById('wallet').textContent=coins;
 }function watch(id){
-let reward = id === 1 ? 10 : 1;
+let reward = 10;
 coins += reward;
 update();
 alert(reward + " Coins ရရှိပါပြီ!");
