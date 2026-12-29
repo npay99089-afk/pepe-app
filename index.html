@@ -86,6 +86,26 @@ return;
 msg.textContent="Demo ဖြစ်သောကြောင့် ငွေထုတ်လို့ မရသေးပါ။";
 }
 update();
+</script><div class="card">
+  <h2>🔐 Admin Panel</h2>
+  <input type="password" id="adminPass" placeholder="Admin Password">
+  <button onclick="adminLogin()">Login</button>
+  <div id="adminArea" style="display:none;">
+    <h3>Video Upload</h3>
+    <input type="file" id="videoFile" accept="video/*">
+  </div>
+</div>
+
+<script>
+function adminLogin() {
+  let pass = document.getElementById("adminPass").value;
+  if (pass === "123456") {
+    document.getElementById("adminArea").style.display = "block";
+    alert("Admin Login Success!");
+  } else {
+    alert("Password မှားနေပါတယ်");
+  }
+}
 </script>
 </body>
 </html>
