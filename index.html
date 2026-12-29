@@ -40,9 +40,8 @@ input{padding:13px;border-radius:10px;border:0;width:100%;margin:8px 0}
 
 <div class="video">
 <h3>Video 2</h3>
-<p>နောက်ထပ် Video ကြည့်ပါ</p>
-<button onclick="watch(2)">Watch Video (+10)</button>
-</div>
+<p>နောက်ထပ် Video ကြည့်ပါ</p
+<button onclick="watch(2)">Watch Video (+1)</button></div>
 
 <div class="card">
 <h2>💵 KBZPay Withdrawal</h2>
@@ -60,11 +59,11 @@ let coins=0;
 function update(){
 document.getElementById('coins').textContent=coins;
 document.getElementById('wallet').textContent=coins;
-}
-function watch(id){
-coins+=10;
+}function watch(id){
+let reward = id === 1 ? 10 : 1;
+coins += reward;
 update();
-alert("10 Coins ရရှိပါပြီ!");
+alert(reward + " Coins ရရှိပါပြီ!");
 }
 function withdraw(){
 let phone=document.getElementById('phone').value.trim();
