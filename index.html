@@ -60,7 +60,10 @@ input{padding:13px;border-radius:10px;border:0;width:100%;margin:8px 0}
 <p id="message" class="small"></p>
 </div><p class="small">မှတ်ချက် - လက်ရှိသည် Demo ဖြစ်သည်။ Coin များသည် စမ်းသပ်ရန်သာဖြစ်ပြီး အမှန်တကယ်ငွေထုတ်မရသေးပါ။</p>
 <script>
-let coins=Number(localStorage.getItem("coins")) || 0;
+const SUPABASE_URL = "https://arrjrpqlcwnwzetllija.supabase.co";
+const SUPABASE_KEY = "sb_publishable_LAVuiaBOFvjQllpCVVsCRw_QkrJ9-Jo
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+ let coins=Number(localStorage.getItem("coins")) || 0;
 function update(){localStorage.setItem("coins", coins);
 document.getElementById('coins').textContent=coins;
 document.getElementById('wallet').textContent=coins;
