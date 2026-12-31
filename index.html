@@ -77,15 +77,23 @@ function withdraw(){
 let phone=document.getElementById('phone').value.trim();
 let amount=Number(document.getElementById('amount').value);
 let msg=document.getElementById('message');
+
 if(!phone || !amount || amount<=0){
 msg.textContent="ဖုန်းနံပါတ်နှင့် Coin ပမာဏ ဖြည့်ပါ။";
 return;
 }
+
+if(amount < 1000){
+msg.textContent="အနည်းဆုံး 1000 Coins မှ ငွေထုတ်နိုင်ပါသည်။";
+return;
+}
+
 if(amount>coins){
 msg.textContent="Coin မလုံလောက်ပါ။";
 return;
 }
-msg.textContent="Demo ဖြစ်သောကြောင့် ငွေထုတ်လို့ မရသေးပါ။";
+
+msg.textContent="Demo ဖြစ်သောကြောင့် အမှန်တကယ် ငွေမထုတ်နိုင်သေးပါ။";
 }
 update();
 </script><div class="card">
