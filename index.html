@@ -122,11 +122,18 @@ async function login(){
   showApp();
 }
 
-function showApp(){
+function showApp(){document.getElementById("adminPanel").style.display = currentUser.email === "npay990@gmail.com" ? "block" : "none";
   document.getElementById("auth").style.display = "none";
   document.getElementById("app").style.display = "block";
   coins = Number(localStorage.getItem("coins")) || 0;
-  update();
+  update();if(currentUser.email === "npay990@gmail.com") loadWithdrawals();
+}async function loadWithdrawals(){
+  if(!currentUser || currentUser.email !== "npay990@gmail.com") return;
+  const {data,error} = await db.from("withdrawals").select("*").order("created_at",{ascending:false});
+  const list = document.getElementById("withdrawalList");
+  if(error){ list.textContent = "အမှား: " + error.message; return; }
+  if(!data || data.length === 0){ list.textContent = "တောင်းဆိုမှု မရှိသေးပါ။"; return; }
+  list.innerHTML = data.map(w => `<div class="card"><p>ဖုန်း: ${w.phone}</p><p>အမည်: ${w.account_name}</p><p>Coin: ${w.coins ?? "မရှိ"}</p><p>အခြေအနေ: ${w.status}</p></div>`).join("");
 }
 
 async function logout(){
@@ -192,5 +199,9 @@ db.auth.getSession().then(({data})=>{
   }
 });
 </script>
+  <div id="adminPanel" class="card" style="display:none;">
+<h2>🔐 Admin Panel</h2>
+<div id="withdrawalList">တောင်းဆိုမှုများကို စစ်ဆေးနေပါသည်။</div>
+  </div>
 </body>
 </html>
