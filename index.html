@@ -126,9 +126,9 @@ function showApp(){document.getElementById("adminPanel").style.display = current
   document.getElementById("auth").style.display = "none";
   document.getElementById("app").style.display = "block";
   coins = Number(localStorage.getItem("coins")) || 0;
-  update();if(currentUser.email === "npay990@gmail.com") loadWithdrawals();
+  update();if(currentUser.email === "currentUser.email === "npay99089@gmail.com"") loadWithdrawals();
 }async function loadWithdrawals(){
-  if(!currentUser || currentUser.email !== "npay990@gmail.com") return;
+  if(!currentUser || currentUser.email !== "currentUser.email === "npay99089@gmail.com"") return;
   const {data,error} = await db.from("withdrawals").select("*").order("created_at",{ascending:false});
   const list = document.getElementById("withdrawalList");
   if(error){ list.textContent = "အမှား: " + error.message; return; }
