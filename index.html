@@ -1,120 +1,197 @@
+
 <!DOCTYPE html>
 <html lang="my">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Video Earn</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101426;color:white;font-family:Arial,sans-serif;padding:20px}
-header{display:flex;justify-content:space-between;align-items:center}
+body{margin:0;background:#101426;color:white;font-family:Arial;padding:20px}
 h1{color:#a78bfa}
-.card{background:#202944;border-radius:18px;padding:20px;margin:18px 0}
-.balance{font-size:34px;color:#facc15;font-weight:bold}
-button{background:#7c3aed;color:white;border:0;padding:13px 18px;border-radius:12px;font-size:16px;margin:5px;cursor:pointer}
-input{padding:13px;border-radius:10px;border:0;width:100%;margin:8px 0}
-.video{background:#303c59;border-radius:15px;padding:20px;margin:12px 0}
+.card,.video{background:#202944;border-radius:16px;padding:20px;margin:16px 0}
+.balance{font-size:32px;color:#facc15;font-weight:bold}
+input{width:100%;padding:13px;margin:8px 0;border:0;border-radius:10px}
+button{background:#7c3aed;color:white;border:0;padding:13px;border-radius:10px;margin:5px;cursor:pointer}
 .small{color:#b8c2d9;font-size:13px}
 </style>
 </head>
 <body>
-<header>
+
 <h1>🎬 Video Earn</h1>
-<span>👤 User</span>
-</header>
+
+<div class="card" id="auth">
+<h2>Login / Sign Up</h2>
+<input id="email" type="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<button onclick="signup()">Sign Up</button>
+<p id="authMessage" class="small"></p>
+</div>
+
+<div id="app" style="display:none">
 
 <div class="card">
-<p>💰 My Balance</p>
+<h2>💰 My Balance</h2>
 <div class="balance"><span id="coins">0</span> Coins</div>
-<p class="small">ဗီဒီယိုကြည့်ပြီး Coin စုဆောင်းပါ</p>
+<p class="small">Demo Coins ဖြစ်သည်။ အမှန်တကယ်ငွေမဟုတ်ပါ။</p>
+<button onclick="logout()">Logout</button>
 </div>
 
 <h2>🎥 Watch Videos</h2>
 <div class="video">
 <h3>Video 1</h3>
-<p>Video ကြည့်ပြီး Coin ရယူပါ</p>
 <a href="https://youtu.be/Sp7BlUZdpvU" target="_blank">
 <button>▶ Video ကြည့်ရန်</button>
 </a>
 <button onclick="watch(1)">Coin ရယူရန် (+10)</button>
 </div>
 
-
 <div class="video">
 <h3>Video 2</h3>
-<p>Video ကြည့်ပြီး Coin ရယူပါ</p>
 <a href="https://youtu.be/Sp7BlUZdpvU" target="_blank">
 <button>▶ Video ကြည့်ရန်</button>
 </a>
 <button onclick="watch(2)">Coin ရယူရန် (+10)</button>
 </div>
 
-
 <div class="card">
 <h2>💵 KBZPay Withdrawal</h2>
 <p>သင့် Coin လက်ကျန်: <b id="wallet">0</b></p>
 <input id="phone" placeholder="KBZPay ဖုန်းနံပါတ်">
+<input id="accountName" placeholder="အကောင့်ပိုင်ရှင်အမည်">
 <input id="amount" type="number" placeholder="ထုတ်ယူမည့် Coin">
 <button onclick="withdraw()">ငွေထုတ်ရန် တောင်းဆိုမည်</button>
 <p id="message" class="small"></p>
-</div><p class="small">မှတ်ချက် - လက်ရှိသည် Demo ဖြစ်သည်။ Coin များသည် စမ်းသပ်ရန်သာဖြစ်ပြီး အမှန်တကယ်ငွေထုတ်မရသေးပါ။</p>
+</div>
+
+<p class="small">မှတ်ချက် - ဤစနစ်သည် စမ်းသပ်ရန်သာဖြစ်သည်။ အမှန်တကယ်ငွေထုတ်ပေးခြင်း မရှိသေးပါ။</p>
+</div>
+
 <script>
 const SUPABASE_URL = "https://arrjrpqlcwnwzetllija.supabase.co";
+const SUPABASE_KEY = "sb_publishable_LAVuiaBOFvjQllpCVVsCRw_QkrJ9-Jo";
 
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
- let coins=Number(localStorage.getItem("coins")) || 0;
-function update(){localStorage.setItem("coins", coins);
-document.getElementById('coins').textContent=coins;
-document.getElementById('wallet').textContent=coins;
-}function watch(id){
-let reward = 10;
-coins += reward;
-update();
-alert(reward + " Coins ရရှိပါပြီ!");
+let currentUser = null;
+let coins = 0;
+
+function update(){
+  document.getElementById("coins").textContent = coins;
+  document.getElementById("wallet").textContent = coins;
+  localStorage.setItem("coins", coins);
 }
 
-function withdraw(){
-let phone=document.getElementById('phone').value.trim();
-let amount=Number(document.getElementById('amount').value);
-let msg=document.getElementById('message');
+async function signup(){
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const msg = document.getElementById("authMessage");
 
-if(!phone || !amount || amount<=0){
-msg.textContent="ဖုန်းနံပါတ်နှင့် Coin ပမာဏ ဖြည့်ပါ။";
-return;
-}
+  const {data,error} = await db.auth.signUp({
+    email,password
+  });
 
-if(amount < 1000){
-msg.textContent="အနည်းဆုံး 1000 Coins မှ ငွေထုတ်နိုင်ပါသည်။";
-return;
-}
-
-if(amount>coins){
-msg.textContent="Coin မလုံလောက်ပါ။";
-return;
-}
-
-msg.textContent="Demo ဖြစ်သောကြောင့် အမှန်တကယ် ငွေမထုတ်နိုင်သေးပါ။";
-}
-update();
-</script><div class="card">
-  <h2>🔐 Admin Panel</h2>
-  <input type="password" id="adminPass" placeholder="Admin Password">
-  <button onclick="adminLogin()">Login</button>
-  <div id="adminArea" style="display:none;">
-    <h3>Video Upload</h3>
-    <input type="file" id="videoFile" accept="video/*">
-  </div>
-<div class="card">
-<script>
-function adminLogin() {
-  let pass = document.getElementById("adminPass").value;
-  if (pass === "123456") {
-    document.getElementById("adminArea").style.display = "block";
-    alert("Admin Login Success!");
-  } else {
-    alert("Password မှားနေပါတယ်");
+  if(error){
+    msg.textContent = error.message;
+    return;
   }
+
+  msg.textContent = "အကောင့်ဖွင့်ပြီးပါပြီ။ Email အတည်ပြုရန် လိုအပ်နိုင်ပါသည်။";
 }
+
+async function login(){
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const msg = document.getElementById("authMessage");
+
+  const {data,error} = await db.auth.signInWithPassword({
+    email,password
+  });
+
+  if(error){
+    msg.textContent = error.message;
+    return;
+  }
+
+  currentUser = data.user;
+  showApp();
+}
+
+function showApp(){
+  document.getElementById("auth").style.display = "none";
+  document.getElementById("app").style.display = "block";
+  coins = Number(localStorage.getItem("coins")) || 0;
+  update();
+}
+
+async function logout(){
+  await db.auth.signOut();
+  currentUser = null;
+  document.getElementById("app").style.display = "none";
+  document.getElementById("auth").style.display = "block";
+}
+
+function watch(id){
+  coins += 10;
+  update();
+  alert("Demo Coins +10 ရရှိပါပြီ။");
+}
+
+async function withdraw(){
+  const phone = document.getElementById("phone").value.trim();
+  const accountName = document.getElementById("accountName").value.trim();
+  const amount = Number(document.getElementById("amount").value);
+  const msg = document.getElementById("message");
+
+  if(!currentUser){
+    msg.textContent = "အရင် Login ဝင်ပါ။";
+    return;
+  }
+
+  if(!phone || !accountName || !amount || amount <= 0){
+    msg.textContent = "အချက်အလက်အားလုံး ဖြည့်ပါ။";
+    return;
+  }
+
+  if(amount < 1000){
+    msg.textContent = "အနည်းဆုံး 1000 Coins မှ တောင်းဆိုနိုင်ပါသည်။";
+    return;
+  }
+
+  if(amount > coins){
+    msg.textContent = "Coin မလုံလောက်ပါ။";
+    return;
+  }
+
+  const {error} = await db.from("withdrawals").insert({
+    user_id: currentUser.id,
+    method: "KBZPay",
+    phone: phone,
+    account_name: accountName,
+    coins: amount,
+    amount: amount,
+    status: "pending"
+  });
+
+  if(error){
+    msg.textContent = "တောင်းဆိုမှု မအောင်မြင်ပါ: " + error.message;
+    return;
+  }
+
+  msg.textContent = "တောင်းဆိုမှုကို Supabase ထဲ သိမ်းပြီးပါပြီ။ Admin စစ်ဆေးရန် စောင့်ပါ။";
+}
+
+db.auth.getSession().then(({data})=>{
+  if(data.session){
+    currentUser = data.session.user;
+    showApp();
+  }
+});
 </script>
 </body>
 </html>
